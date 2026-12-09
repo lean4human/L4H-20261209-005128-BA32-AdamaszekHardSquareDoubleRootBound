@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+      "clause": "cylinder",
+      "conclusion": "The adjacency predicate implements the source Cartesian product.",
+      "definitions": "The vertex pair has a path index and a cycle index. An edge changes exactly one coordinate by one, with wraparound on the cycle.",
+      "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "At circumference at least four modular adjacency is loopless and is ordinary cycle adjacency.",
+      "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+      "quantifiers": "The domain consists of m≥0 and circumference 4n with n≥1.",
+      "scope_and_credit": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+      "clause": "witten-index",
+      "conclusion": "The integer sum is 1−χ of the independence complex.",
+      "definitions": "A subset is independent exactly when no pair in the subset is adjacent.",
+      "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "The signed term for the empty independent set is 1. Nonempty subsets of size j are simplices of dimension j−1.",
+      "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+      "quantifiers": "All subsets of the finite product vertex set contribute if independent.",
+      "scope_and_credit": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+      "clause": "generating-series",
+      "conclusion": "The evaluation hardSquareSeries (4 * n) is f₄ₙ.",
+      "definitions": "The series is ordinary and formal with the integer coefficients cast into ℂ.",
+      "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "At m=0 the empty graph gives index 1, as required by the constant coefficient in Table 1.",
+      "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+      "quantifiers": "The m-th coefficient is defined for all m≥0 at each fixed circumference.",
+      "scope_and_credit": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+      "clause": "reduced-denominator",
+      "conclusion": "The displayed equality represents exactly the reduced rational function at the origin.",
+      "definitions": "IsCoprime gives reduction over ℂ[t]. Q(0)=1 is scalar normalization at the series origin.",
+      "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "A reduced fraction representing a formal power series is regular at 0, and Q(0)=1 makes Q an invertible formal series.",
+      "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+      "quantifiers": "P and Q may depend on each positive n.",
+      "scope_and_credit": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+      "clause": "multiplicity-bound",
+      "conclusion": "For each n≥1 the reduced rational function has every pole of order at most two. Theorem 1.3 makes every pole a root of unity, so partial fractions give an O(m+1) coefficient bound with a constant depending on n.",
+      "definitions": "Root multiplicity counts the exponent of t−z, with multiplicity zero off the root set.",
+      "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "Table 2 gives a simple root at 1 and a double root at −1 for f₄.",
+      "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+      "quantifiers": "For every positive n, all z∈ℂ are tested against the same Q for that n.",
+      "scope_and_credit": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a0adb7feefc9416eb70f71447f51437755165021fa9b80bd2c51f9fa9f1c59f",
+  "repository": "lean4human/L4H-20261209-005128-BA32-AdamaszekHardSquareDoubleRootBound",
+  "reviewer_operation": "site-review-c9ExYyJhuVdsW5FEcmsHzJGSzHDtrmRqEp06bWfmLxg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Michał Adamaszek, Hard squares on cylinders revisited, arXiv:1202.1655v2 (16 April 2012), Conjecture 1.5, second bullet, printed p. 3. After reduction of common factors the paper says that f₄ₙ has a denominator with “only double zeroes” and deduces linear growth at fixed n. https://arxiv.org/html/1202.1655v2#S1.I3.i2 Sections 1 and 3 give the Cartesian product of the m-vertex path and the 4n-vertex cycle. For n≥1 these are ordinary simple cycles. The Witten index is 1−χ of the independence complex, which equals the alternating sum over all independent subsets including the empty subset. Section 1 sums the indices from m=0 in the generating function. For each n≥1 the reduced rational function has every pole of order at most two. Theorem 1.3 makes every pole a root of unity, so partial fractions give an O(m+1) coefficient bound with a constant depending on n. Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄. The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots. The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length. Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+  "source_digest": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d",
+  "target_id": "proposition"
+}
