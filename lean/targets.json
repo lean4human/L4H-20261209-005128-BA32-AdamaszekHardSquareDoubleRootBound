@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-005128-BA32-AdamaszekHardSquareDoubleRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices, with $m\\ge0$ and $n\\ge1$. Their Cartesian product has cylindrical boundary conditions. For a finite graph $G$ define its Witten index\n$$Z(G)=\\sum_{I\\subseteq V(G)\\,\\text{ independent}}(-1)^{|I|}=1-\\chi(\\operatorname{Ind}(G)).$$\nInclude the empty independent set in the sum. Define\n$$f_{4n}(t)=\\sum_{m\\ge0}Z(P_m\\times C_{4n})t^m.$$\n\nProve that for every positive integer $n$, the denominator of the reduced rational function $f_{4n}(t)$ has no complex root of multiplicity greater than two. Equivalently, there exist coprime polynomials $p,q\\in\\mathbb C[t]$ with $q(0)=1$ and $qf_{4n}=p$ as formal power series, such that every root of $q$ has multiplicity at most two.\n\nThe paper says “has only double zeroes”. Its own Table 2 gives $f_4(t)=-(t^2+1)/((t-1)(t+1)^2)$ in reduced form, exhibiting a simple root and a double root. The target uses the upper-bound interpretation supported by this table and the stated linear-growth consequence. By Theorem 1.3 all denominator roots are roots of unity, so the conjectured bound implies $|Z(P_m\\times C_{4n})|=O(m+1)$ for each fixed $n$.",
+          "title": "Adamaszek’s Conjecture 1.5 on root multiplicities of hard-square cylinder denominators (second bullet)",
+          "value": "The conjecture bounds the poles of the cylinder Witten-index generating functions and would sharpen the known polynomial-growth estimate to a linear upper bound for every circumference divisible by four."
+        },
+        "zh": {
+          "statement": "设 $P_m$ 为具有 $m$ 个顶点的路径图，$C_{4n}$ 为具有 $4n$ 个顶点的圈图，其中 $m\\ge0$、$n\\ge1$。二者的笛卡尔积为圆柱边界条件下的方格图。对有限图 $G$，定义其 Witten 指标\n$$Z(G)=\\sum_{I\\subseteq V(G)\\,\\text{ 为独立集}}(-1)^{|I|}=1-\\chi(\\operatorname{Ind}(G)).$$\n求和包含空独立集。定义\n$$f_{4n}(t)=\\sum_{m\\ge0}Z(P_m\\times C_{4n})t^m.$$\n\n证明对每个正整数 $n$，有理函数 $f_{4n}(t)$ 约去公因子后的分母的每个复根重数至多为二。等价地，存在互素多项式 $p,q\\in\\mathbb C[t]$，满足 $q(0)=1$、形式幂级数恒等式 $qf_{4n}=p$，且 $q$ 的每个根的重数至多为二。\n\n原文使用 “has only double zeroes” 一语。原文表 2 给出的既约形式 $f_4(t)=-(t^2+1)/((t-1)(t+1)^2)$ 同时具有单根和二重根。这里依据该表及原文所述线性增长推论，将猜想理解为根重数的上界。定理 1.3 说明分母的所有根都是单位根，故该上界意味着固定 $n$ 时 $|Z(P_m\\times C_{4n})|=O(m+1)$。",
+          "title": "Adamaszek 硬方块圆柱生成函数分母根重数猜想（猜想 1.5 第二条）",
+          "value": "该猜想约束圆柱方格图 Witten 指标生成函数的极点阶数，将已知的多项式增长界改进为所有四的倍数圆周长度情形的线性上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michał Adamaszek"
+        ],
+        "locator": "Section 1, Conjecture 1.5, second bullet, p. 3. Definitions of Z and f_n on p. 2. Table 2, p. 17, supplies reduced denominators.",
+        "path": "README.md",
+        "prior_credit": "Adamaszek proves rationality and the roots-of-unity property in Theorem 1.3 and gives the reduced forms for initial circumferences in Appendix Table 2. The n=1 formula resolves the literal reading that every root must be exactly double, since t=1 is simple. The general upper-bound interpretation remains conjectural in this source. The pinned TrureTuring HardSquareNecklacePeriod.result concerns Conjecture 7.4. Theorem 7.6 of Adamaszek's paper connects 7.4 to Conjecture 1.4, while the present target requires the sharper bound after cancellation. No full written or formal settlement of that bound was identified in the inspected materials.",
+        "revision": "932b9df4abc6ef8676a38676976d4276806e2e4b",
+        "sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d"
+      },
+      "state": "preparing",
+      "target_digest": "43b871c76288e50d1547ed7c7b720868bf80c53493af9c21d71eb204ad710ace"
+    }
+  }
 }
