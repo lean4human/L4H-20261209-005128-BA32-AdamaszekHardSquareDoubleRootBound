@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices, with $m\\ge0$ and $n\\ge1$. Their Cartesian product has cylindrical boundary conditions.",
+      "id": "cylinder",
+      "lean_fragment": "  (u.2 = v.2 ∧\n    (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) ∨\n  (u.1 = v.1 ∧\n    ((u.2.val + 1) % n = v.2.val ∨ (v.2.val + 1) % n = u.2.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Include the empty independent set in the sum.",
+      "id": "witten-index",
+      "lean_fragment": "  exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin n)).powerset.filter\n      (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ hardSquareAdj m n u v),\n    (-1 : ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{4n}(t)=\\sum_{m\\ge0}Z(P_m\\times C_{4n})t^m.$$",
+      "id": "generating-series",
+      "lean_fragment": "  PowerSeries.mk fun m => (hardSquareIndex m n : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there exist coprime polynomials $p,q\\in\\mathbb C[t]$ with $q(0)=1$ and $qf_{4n}=p$ as formal power series",
+      "id": "reduced-denominator",
+      "lean_fragment": "      Q.coeff 0 = 1 ∧ IsCoprime P Q ∧\n      Q.toPowerSeries * hardSquareSeries (4 * n) = P.toPowerSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the denominator of the reduced rational function $f_{4n}(t)$ has no complex root of multiplicity greater than two.",
+      "id": "multiplicity-bound",
+      "lean_fragment": "      ∀ z : ℂ, Polynomial.rootMultiplicity z Q ≤ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-932b9df4abc6ef8676a38676976d4276806e2e4b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target starts from independent vertex sets and requires a coprime rational representation whose denominator has complex root multiplicities at most two.",
+      "credit": "Michał Adamaszek posed the conjecture in 2012 and proved rationality and the roots-of-unity property in Theorem 1.3. Table 2 gives finite cases. TrureTuring’s fixed necklace theorem proves the return statement of Conjecture 7.4, used in Theorem 7.6 to obtain the product denominators of Conjecture 1.4. The general cancellation bound remains unverified in the material checked.",
+      "motivation": "Adamaszek asks how much cancellation lowers the pole orders in the Witten-index generating function of a cylinder of circumference 4n.",
+      "statement": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices, with $m\\ge0$ and $n\\ge1$. Their Cartesian product has cylindrical boundary conditions. For a finite graph $G$ define its Witten index\n$$Z(G)=\\sum_{I\\subseteq V(G)\\,\\text{ independent}}(-1)^{|I|}=1-\\chi(\\operatorname{Ind}(G)).$$\nInclude the empty independent set in the sum. Define\n$$f_{4n}(t)=\\sum_{m\\ge0}Z(P_m\\times C_{4n})t^m.$$\n\nProve that for every positive integer $n$, the denominator of the reduced rational function $f_{4n}(t)$ has no complex root of multiplicity greater than two. Equivalently, there exist coprime polynomials $p,q\\in\\mathbb C[t]$ with $q(0)=1$ and $qf_{4n}=p$ as formal power series, such that every root of $q$ has multiplicity at most two.\n\nThe paper says “has only double zeroes”. Its own Table 2 gives $f_4(t)=-(t^2+1)/((t-1)(t+1)^2)$ in reduced form, exhibiting a simple root and a double root. The target uses the upper-bound interpretation supported by this table and the stated linear-growth consequence. By Theorem 1.3 all denominator roots are roots of unity, so the conjectured bound implies $|Z(P_m\\times C_{4n})|=O(m+1)$ for each fixed $n$.",
+      "title": "Adamaszek’s Conjecture 1.5 on root multiplicities of hard-square cylinder denominators (second bullet)"
+    },
+    "zh": {
+      "contribution": "冻结目标从图的独立集构造形式幂级数，要求既约分母的每个复根重数至多为二。",
+      "credit": "Michał Adamaszek 于 2012 年提出该猜想，在定理 1.3 证明有理性及单位根性质，并在表 2 给出有限实例。TrureTuring 的固定定理证明猜想 7.4 的项链回返。",
+      "motivation": "Adamaszek 考察周长为 4n 的圆柱硬方块 Witten 指标生成函数约分后，极点阶数能降到多少。",
+      "statement": "设 $P_m$ 为具有 $m$ 个顶点的路径图，$C_{4n}$ 为具有 $4n$ 个顶点的圈图，其中 $m\\ge0$、$n\\ge1$。二者的笛卡尔积为圆柱边界条件下的方格图。对有限图 $G$，定义其 Witten 指标\n$$Z(G)=\\sum_{I\\subseteq V(G)\\,\\text{ 为独立集}}(-1)^{|I|}=1-\\chi(\\operatorname{Ind}(G)).$$\n求和包含空独立集。定义\n$$f_{4n}(t)=\\sum_{m\\ge0}Z(P_m\\times C_{4n})t^m.$$\n\n证明对每个正整数 $n$，有理函数 $f_{4n}(t)$ 约去公因子后的分母的每个复根重数至多为二。等价地，存在互素多项式 $p,q\\in\\mathbb C[t]$，满足 $q(0)=1$、形式幂级数恒等式 $qf_{4n}=p$，且 $q$ 的每个根的重数至多为二。\n\n原文使用 “has only double zeroes” 一语。原文表 2 给出的既约形式 $f_4(t)=-(t^2+1)/((t-1)(t+1)^2)$ 同时具有单根和二重根。这里依据该表及原文所述线性增长推论，将猜想理解为根重数的上界。定理 1.3 说明分母的所有根都是单位根，故该上界意味着固定 $n$ 时 $|Z(P_m\\times C_{4n})|=O(m+1)$。",
+      "title": "Adamaszek 硬方块圆柱生成函数分母根重数猜想（猜想 1.5 第二条）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-005128-BA32-AdamaszekHardSquareDoubleRootBound",
+  "review_scope": {
+    "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+    "correspondence": {
+      "conclusion": "For each n≥1 the reduced rational function has every pole of order at most two. Theorem 1.3 makes every pole a root of unity, so partial fractions give an O(m+1) coefficient bound with a constant depending on n.",
+      "correspondence": "The frozen manuscript and bilingual registration use the same graph, series, reduction and multiplicity conditions as the Lean target.",
+      "definitions": "Sections 1 and 3 give the Cartesian product of the m-vertex path and the 4n-vertex cycle. For n≥1 these are ordinary simple cycles. The Witten index is 1−χ of the independence complex, which equals the alternating sum over all independent subsets including the empty subset. Section 1 sums the indices from m=0 in the generating function.",
+      "hypotheses": "Every positive integer n, every nonnegative path length m in the coefficients, and all complex roots of the reduced denominator.",
+      "reviewer": "site-review-c9ExYyJhuVdsW5FEcmsHzJGSzHDtrmRqEp06bWfmLxg",
+      "scope": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length.",
+      "source_statement": "Michał Adamaszek, Hard squares on cylinders revisited, arXiv:1202.1655v2 (16 April 2012), Conjecture 1.5, second bullet, printed p. 3. After reduction of common factors the paper says that f₄ₙ has a denominator with “only double zeroes” and deduces linear growth at fixed n. https://arxiv.org/html/1202.1655v2#S1.I3.i2"
+    },
+    "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+    "domains": "Every positive integer n, every nonnegative path length m in the coefficients, and all complex roots of the reduced denominator.",
+    "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+    "preparer": "site-publication-932b9df4abc6ef8676a38676976d4276806e2e4b",
+    "reviewer": "site-review-c9ExYyJhuVdsW5FEcmsHzJGSzHDtrmRqEp06bWfmLxg",
+    "source_sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d",
+    "target_digest": "43b871c76288e50d1547ed7c7b720868bf80c53493af9c21d71eb204ad710ace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michał Adamaszek"
+    ],
+    "locator": "Section 1, Conjecture 1.5, second bullet, p. 3. Definitions of Z and f_n on p. 2. Table 2, p. 17, supplies reduced denominators.",
+    "path": "README.md",
+    "prior_credit": "Adamaszek proves rationality and the roots-of-unity property in Theorem 1.3 and gives the reduced forms for initial circumferences in Appendix Table 2. The n=1 formula resolves the literal reading that every root must be exactly double, since t=1 is simple. The general upper-bound interpretation remains conjectural in this source. The pinned TrureTuring HardSquareNecklacePeriod.result concerns Conjecture 7.4. Theorem 7.6 of Adamaszek's paper connects 7.4 to Conjecture 1.4, while the present target requires the sharper bound after cancellation. No full written or formal settlement of that bound was identified in the inspected materials.",
+    "revision": "932b9df4abc6ef8676a38676976d4276806e2e4b",
+    "sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d"
+  },
+  "source_digest": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d",
+  "sources": {
+    "README.md": {
+      "sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- Adjacency in the Cartesian product of the m-vertex path and n-vertex cycle. -/\ndef hardSquareAdj (m n : ℕ) (u v : Fin m × Fin n) : Prop :=\n  (u.2 = v.2 ∧\n    (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) ∨\n  (u.1 = v.1 ∧\n    ((u.2.val + 1) % n = v.2.val ∨ (v.2.val + 1) % n = u.2.val))\n\n/-- The alternating sum over independent vertex sets, including the empty set. -/\nnoncomputable def hardSquareIndex (m n : ℕ) : ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin n)).powerset.filter\n      (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ hardSquareAdj m n u v),\n    (-1 : ℤ) ^ S.card\n\n/-- The ordinary generating series of the Witten indices by path length. -/\nnoncomputable def hardSquareSeries (n : ℕ) : PowerSeries ℂ :=\n  PowerSeries.mk fun m => (hardSquareIndex m n : ℂ)\n\n/-- Conjecture 1.5, second bullet, using the multiplicity bound consistent with Table 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ P Q : Polynomial ℂ,\n      Q.coeff 0 = 1 ∧ IsCoprime P Q ∧\n      Q.toPowerSeries * hardSquareSeries (4 * n) = P.toPowerSeries ∧\n      ∀ z : ℂ, Polynomial.rootMultiplicity z Q ≤ 2\n",
+    "state": "preparing",
+    "target_digest": "43b871c76288e50d1547ed7c7b720868bf80c53493af9c21d71eb204ad710ace"
+  },
+  "target_id": "proposition"
+}

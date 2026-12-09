@@ -24,6 +24,30 @@
           "value": "该猜想约束圆柱方格图 Witten 指标生成函数的极点阶数，将已知的多项式增长界改进为所有四的倍数圆周长度情形的线性上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Table 1 includes m=0. The empty graph has one independent subset and index 1. Under the convention C₀=∅ in §3, f₀=1/(1−t) has a simple pole, so the degenerate zero circumference already satisfies the bound. Table 2 gives the first nondegenerate case f₄.",
+        "correspondence": {
+          "conclusion": "For each n≥1 the reduced rational function has every pole of order at most two. Theorem 1.3 makes every pole a root of unity, so partial fractions give an O(m+1) coefficient bound with a constant depending on n.",
+          "correspondence": "The frozen manuscript and bilingual registration use the same graph, series, reduction and multiplicity conditions as the Lean target.",
+          "definitions": "Sections 1 and 3 give the Cartesian product of the m-vertex path and the 4n-vertex cycle. For n≥1 these are ordinary simple cycles. The Witten index is 1−χ of the independence complex, which equals the alternating sum over all independent subsets including the empty subset. Section 1 sums the indices from m=0 in the generating function.",
+          "hypotheses": "Every positive integer n, every nonnegative path length m in the coefficients, and all complex roots of the reduced denominator.",
+          "reviewer": "site-review-c9ExYyJhuVdsW5FEcmsHzJGSzHDtrmRqEp06bWfmLxg",
+          "scope": "The mixed simple and double roots in Table 2 support the disclosed upper-bound interpretation. The target covers the second bullet. The first bullet uses circumference 4n+2. Conjecture 1.4 gives a particular denominator before cancellation, Conjecture 7.4 concerns necklace return times, and Jonsson’s row question varies circumference at fixed path length.",
+          "source_statement": "Michał Adamaszek, Hard squares on cylinders revisited, arXiv:1202.1655v2 (16 April 2012), Conjecture 1.5, second bullet, printed p. 3. After reduction of common factors the paper says that f₄ₙ has a denominator with “only double zeroes” and deduces linear growth at fixed n. https://arxiv.org/html/1202.1655v2#S1.I3.i2"
+        },
+        "dependencies": "Independently elaborated the frozen Target.lean with Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 at trust level 0 and autoImplicit=false. The target uses the standard axioms propext, Classical.choice, and Quot.sound.",
+        "domains": "Every positive integer n, every nonnegative path length m in the coefficients, and all complex roots of the reduced denominator.",
+        "evidence": {
+          "audit_sha256": "1f9d06e75dc6895bc16844e437578e46d12f0b54ca9bc234a3bd979412481e22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a0adb7feefc9416eb70f71447f51437755165021fa9b80bd2c51f9fa9f1c59f"
+        },
+        "nonvacuity": "The series has constant term 1 and a reduced denominator normalized by Q(0)=1. Table 2 has (t−1)(t+1)² in the denominator of f₄ and numerator −(t²+1), which is nonzero at both roots.",
+        "preparer": "site-publication-932b9df4abc6ef8676a38676976d4276806e2e4b",
+        "reviewer": "site-review-c9ExYyJhuVdsW5FEcmsHzJGSzHDtrmRqEp06bWfmLxg",
+        "source_sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d",
+        "target_digest": "43b871c76288e50d1547ed7c7b720868bf80c53493af9c21d71eb204ad710ace"
+      },
       "source": {
         "authors": [
           "Michał Adamaszek"
@@ -34,7 +58,7 @@
         "revision": "932b9df4abc6ef8676a38676976d4276806e2e4b",
         "sha256": "8142d439d0b550471f00c793381129f034bf62a0ad169305e9633740fcb0fa5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43b871c76288e50d1547ed7c7b720868bf80c53493af9c21d71eb204ad710ace"
     }
   }
